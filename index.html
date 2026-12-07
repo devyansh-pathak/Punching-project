@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punching Automation — DhanSampatti</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('punch_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#5B21B6',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#6D28D9',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#C2410C',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#C2410C',
+            'light-on-secondary-container': '#FFFFFF',
+            'light-tertiary': '#6D28D9',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#EDE9FE',
+            'light-on-tertiary-container': '#4C1D95',
+            'light-error': '#DC2626',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FEE2E2',
+            'light-on-error-container': '#991B1B',
+            'light-background': '#FAFAFA',
+            'light-on-background': '#09090B',
+            'light-surface': '#FAFAFA',
+            'light-surface-dim': '#F4F4F5',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F4F4F5',
+            'light-surface-container': '#FFFFFF',
+            'light-surface-container-high': '#E4E4E7',
+            'light-surface-container-highest': '#D4D4D8',
+            'light-on-surface': '#09090B',
+            'light-surface-variant': '#F4F4F5',
+            'light-on-surface-variant': '#52525B',
+            'light-outline': '#71717A',
+            'light-outline-variant': '#E4E4E7',
+            'light-inverse-surface': '#18181B',
+            'light-inverse-on-surface': '#FAFAFA',
+            'light-inverse-primary': '#A78BFA',
+            'dark-primary': '#A78BFA',
+            'dark-on-primary': '#1E1B4B',
+            'dark-primary-container': '#6D28D9',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#FB923C',
+            'dark-on-secondary': '#18181B',
+            'dark-secondary-container': '#C2410C',
+            'dark-on-secondary-container': '#FFFFFF',
+            'dark-tertiary': '#C4B5FD',
+            'dark-on-tertiary': '#2E1065',
+            'dark-tertiary-container': '#5B21B6',
+            'dark-on-tertiary-container': '#FFFFFF',
+            'dark-error': '#FCA5A5',
+            'dark-on-error': '#450A0A',
+            'dark-error-container': '#7F1D1D',
+            'dark-on-error-container': '#FEE2E2',
+            'dark-background': '#09090B',
+            'dark-on-background': '#FAFAFA',
+            'dark-surface': '#09090B',
+            'dark-surface-dim': '#09090B',
+            'dark-surface-bright': '#27272A',
+            'dark-surface-container-lowest': '#09090B',
+            'dark-surface-container-low': '#18181D',
+            'dark-surface-container': '#111114',
+            'dark-surface-container-high': '#1E1E24',
+            'dark-surface-container-highest': '#27272A',
+            'dark-on-surface': '#FAFAFA',
+            'dark-surface-variant': '#27272A',
+            'dark-on-surface-variant': '#A1A1AA',
+            'dark-outline': '#71717A',
+            'dark-outline-variant': '#27272A',
+            'dark-inverse-surface': '#FAFAFA',
+            'dark-inverse-on-surface': '#09090B',
+            'dark-inverse-primary': '#6D28D9',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Display"', 'sans-serif'],
+            'headline': ['"Red Hat Display"', 'sans-serif'],
+            'title': ['"Commissioner"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Commissioner"', 'sans-serif'],
+            'mono': ['"Reddit Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700&family=Reddit+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body.auth-pending #login-view,
+    body.auth-pending #workspace-view {
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 9999px;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    .spinner.active {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .dropzone-active {
+      border-color: #6D28D9 !important;
+      background-color: rgba(109, 40, 217, 0.08) !important;
+    }
+
+    html.dark .dropzone-active {
+      border-color: #A78BFA !important;
+      background-color: rgba(167, 139, 250, 0.1) !important;
+    }
+
+    /* Result table styling */
+    .table-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(113, 113, 122, 0.4) transparent;
+    }
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.45);
+      border-radius: 9999px;
+    }
+
+    #result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    #result-table th {
+      padding: 12px 16px;
+      white-space: nowrap;
+      font-family: "Reddit Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #F4F4F5;
+      color: #52525B;
+      border-bottom: 1px solid #E4E4E7;
+    }
+    html.dark #result-table th {
+      background: #1E1E24;
+      color: #A1A1AA;
+      border-bottom: 1px solid #27272A;
+    }
+    #result-table td {
+      padding: 12px 16px;
+      white-space: nowrap;
+      cursor: cell;
+      border-bottom: 1px solid #E4E4E7;
+      color: #09090B;
+      transition: background-color 120ms ease-out;
+    }
+    html.dark #result-table td {
+      border-bottom: 1px solid #27272A;
+      color: #FAFAFA;
+    }
+    #result-table tbody tr:hover td {
+      background: rgba(109, 40, 217, 0.05);
+    }
+    html.dark #result-table tbody tr:hover td {
+      background: rgba(167, 139, 250, 0.07);
+    }
+    #result-table td:focus {
+      outline: 2px solid #6D28D9;
+      outline-offset: -2px;
+      background: rgba(109, 40, 217, 0.08) !important;
+      border-radius: 4px;
+    }
+    html.dark #result-table td:focus {
+      outline-color: #A78BFA;
+      background: rgba(167, 139, 250, 0.14) !important;
+    }
+
+    /* Toast styling */
+    .toast-item {
+      transform: translateX(120%);
+      opacity: 0;
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms ease-out;
+    }
+    .toast-item.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="auth-pending bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: COMPANY LOGIN (Stitch company_login / company_login_light)    -->
+  <!-- ===================================================================== -->
+  <div id="login-view" class="min-h-screen flex flex-col">
+    <!-- Minimal Top Bar -->
+    <header class="w-full px-page-margin py-gutter-lg flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-white border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="/logo.jpg" alt="DhanSampatti logo" class="w-full h-full object-contain rounded-[8px]">
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">Punching Automation</span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tracking-wider">DHANSAMPATTI</span>
+        </div>
+      </div>
+
+      <button id="login-theme-toggle" type="button" aria-label="Toggle light or dark theme" class="theme-toggle-btn inline-flex items-center justify-center w-10 h-10 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">contrast</span>
+      </button>
+    </header>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center px-page-margin pb-section">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+        <article class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Sign in</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Enter your company credentials to continue.
+              </p>
+            </div>
+            <div class="w-14 h-14 rounded-lg bg-white border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-1 flex items-center justify-center overflow-hidden shrink-0">
+              <img src="/logo.jpg" alt="DhanSampatti" class="w-full h-full object-contain rounded-[10px]">
+            </div>
+          </header>
+
+          <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <!-- Email Field -->
+            <label class="flex flex-col gap-gutter-sm w-full">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Company email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-outline dark:text-dark-outline pointer-events-none" aria-hidden="true">mail</span>
+                <input id="login-email" type="email" required autocomplete="username" inputmode="email" placeholder="name@company.com" class="w-full pl-11 pr-gutter-md py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary transition-colors duration-state-change ease-state-change">
+              </div>
+            </label>
+
+            <!-- Password Field -->
+            <div class="flex flex-col gap-gutter-sm w-full">
+              <label for="login-password" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-outline dark:text-dark-outline pointer-events-none" aria-hidden="true">lock</span>
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full pl-11 pr-12 py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary transition-colors duration-state-change ease-state-change">
+                <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-1.5 inline-flex items-center justify-center w-10 h-10 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Keep me signed in -->
+            <label class="flex items-center justify-between pt-1 cursor-pointer select-none">
+              <span class="flex items-center gap-gutter-sm">
+                <input id="remember-login" type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary-container dark:text-dark-primary-container focus:ring-light-primary dark:focus:ring-dark-primary">
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Keep me signed in</span>
+              </span>
+              <span class="font-mono text-label-sm text-light-outline dark:text-dark-outline">30 DAYS</span>
+            </label>
+
+            <!-- Feedback / Error Banner -->
+            <div id="login-feedback" role="alert" aria-live="polite" class="hidden rounded-md px-gutter-md py-3 bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error flex items-center gap-gutter-sm">
+              <span id="login-feedback-icon" class="material-symbols-outlined text-title-md text-light-error dark:text-dark-error shrink-0" aria-hidden="true">error</span>
+              <span id="login-feedback-text" class="font-body text-body-md text-light-on-error-container dark:text-dark-on-error-container"></span>
+            </div>
+
+            <!-- Primary Submit -->
+            <button id="login-submit" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container hover:opacity-90 active:scale-[0.99] shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="login-spinner" class="spinner" aria-hidden="true"></span>
+              <span id="login-submit-text" class="font-label text-label-lg">Sign In to Workspace</span>
+              <span id="login-arrow" class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+              <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">SECURE ACCESS</span>
+            </div>
+            <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">DHANSAMPATTI</span>
+          </footer>
+        </article>
+
+        <p class="text-center font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Internal company access only. Contact IT Administration for account support.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PUNCHING WORKSPACE (Stitch punching_data_entry / _light)       -->
+  <!-- ===================================================================== -->
+  <div id="workspace-view" hidden class="min-h-screen flex flex-col">
+    <!-- Minimal Top Bar -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-md bg-white border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="/logo.jpg" alt="DhanSampatti logo" class="w-full h-full object-contain rounded-[8px]">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate leading-tight">Punching Automation</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tracking-wider">DHANSAMPATTI PORTAL</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="signed-in-email" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+
+          <button id="workspace-theme-toggle" type="button" aria-label="Toggle light or dark theme" class="theme-toggle-btn inline-flex items-center justify-center w-10 h-10 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">contrast</span>
+          </button>
+
+          <button id="logout-button" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shadow-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span class="font-label text-label-lg">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Single-Column Form Workspace -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <form id="punch-form" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-lg" novalidate>
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Record Punch Entry
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Upload a policy PDF, select the associate, and record commission details.
+            </p>
+          </div>
+          <span class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container/30 border border-light-primary/20 dark:border-dark-primary/30 font-mono text-label-sm text-light-on-tertiary-container dark:text-dark-primary shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            AI EXTRACTION READY
+          </span>
+        </header>
+
+        <!-- 1. PDF File Input -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">PDF Document</span>
+            <span id="file-status-badge" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">PDF · MAX 25 MB</span>
+          </div>
+
+          <label id="dropzone" for="fileinput" class="rounded-lg border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shadow-sm p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+            <input id="fileinput" type="file" accept=".pdf,application/pdf" class="sr-only">
+            <div class="w-11 h-11 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-md flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+            </div>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Drop PDF files here or click to browse</span>
+            <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Supports all standard motor insurance PDF documents</span>
+          </label>
+
+          <!-- Attached File Pill -->
+          <div id="file-pill" class="hidden rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-sm px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <span id="preview-filename" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate"></span>
+              <span id="preview-filesize" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 tabular-nums"></span>
+            </div>
+            <button id="btn-clear-file" type="button" aria-label="Remove attached PDF" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Associate Code Searchable Dropdown -->
+        <div id="assoc-dropdown" class="relative flex flex-col gap-gutter-sm w-full">
+          <div class="flex items-center justify-between">
+            <span id="assoc-label" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Associate code &amp; name</span>
+            <span id="assoc-badge" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">298 ASSOCIATES</span>
+          </div>
+
+          <div class="relative flex items-center gap-2">
+            <button id="assoc-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="assoc-label" aria-controls="assoc-listbox" class="w-full flex items-center justify-between px-gutter-md py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer min-w-0">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">badge</span>
+                <span id="assoc-selected-text" class="font-body text-body-md text-light-outline dark:text-dark-outline truncate">Select or search an associate...</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline" aria-hidden="true">expand_more</span>
+              </div>
+            </button>
+            <button id="btn-clear-search" type="button" aria-label="Clear selected associate" class="hidden shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div id="assoc-listbox-wrap" class="hidden absolute top-full left-0 right-0 mt-1.5 z-20 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-2 flex flex-col gap-1.5">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-2.5 text-title-md text-light-outline dark:text-dark-outline pointer-events-none" aria-hidden="true">search</span>
+              <input id="assoc-search" type="search" autocomplete="off" placeholder="Filter by code or associate name..." class="w-full pl-9 pr-3 py-2 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+            </div>
+            <div id="assoc-match-count" class="px-2 py-1 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
+            <ul id="assoc-listbox" role="listbox" aria-labelledby="assoc-label" class="flex flex-col gap-1 max-h-60 overflow-y-auto table-scroll"></ul>
+          </div>
+        </div>
+
+        <!-- 3 & 4. Commission Percentages -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-sm w-full">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Commission received (%)</span>
+                <div class="flex items-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:ring-1 focus-within:ring-light-primary dark:focus-within:ring-dark-primary transition-colors duration-state-change ease-state-change">
+                  <input id="cr" type="number" step="any" min="0" max="100" placeholder="0.00" class="w-full pl-gutter-md pr-2 py-3 bg-transparent border-0 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-mono text-mono-md tabular-nums focus:outline-none focus:ring-0">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant pr-gutter-md select-none">%</span>
+                </div>
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-cr="5" class="cr-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">5%</button>
+                <button type="button" data-cr="10" class="cr-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">10%</button>
+                <button type="button" data-cr="15" class="cr-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">15%</button>
+                <button type="button" data-cr="20" class="cr-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">20%</button>
+                <button type="button" data-cr="25" class="cr-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">25%</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-sm w-full">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Commission given to associate (%)</span>
+                <div class="flex items-center rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:ring-1 focus-within:ring-light-primary dark:focus-within:ring-dark-primary transition-colors duration-state-change ease-state-change">
+                  <input id="cg" type="number" step="any" min="0" max="100" placeholder="0.00" class="w-full pl-gutter-md pr-2 py-3 bg-transparent border-0 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-mono text-mono-md tabular-nums focus:outline-none focus:ring-0">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant pr-gutter-md select-none">%</span>
+                </div>
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-cg="2" class="cg-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">2%</button>
+                <button type="button" data-cg="5" class="cg-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">5%</button>
+                <button type="button" data-cg="8" class="cg-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">8%</button>
+                <button type="button" data-cg="10" class="cg-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">10%</button>
+                <button type="button" data-cg="15" class="cg-chip px-2.5 py-1 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface font-mono text-label-sm transition-colors duration-state-change cursor-pointer">15%</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="margin-badge" class="hidden self-start inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">monitoring</span>
+            <span>Net Margin:</span>
+            <strong id="margin-val">0.00%</strong>
+          </div>
+        </div>
+
+        <!-- 5. Payment Status Pill Buttons -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Payment status</span>
+            <span id="selected-status-label" class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">SELECT ONE</span>
+          </div>
+          <div id="status-group" role="group" aria-label="Payment status" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <button type="button" data-status="C2P-DONE" aria-pressed="false" class="status-pill px-3 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary font-mono text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span>C2P-DONE</span>
+            </button>
+            <button type="button" data-status="C2P-PENDING" aria-pressed="false" class="status-pill px-3 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary font-mono text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span>C2P-PENDING</span>
+            </button>
+            <button type="button" data-status="MONTHLY-PENDING" aria-pressed="false" class="status-pill px-3 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary font-mono text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span>MONTHLY-PENDING</span>
+            </button>
+            <button type="button" data-status="MONTHLY-DONE" aria-pressed="false" class="status-pill px-3 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary font-mono text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span>MONTHLY-DONE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+          <button id="reset-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shadow-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-lg">Clear Form</span>
+          </button>
+
+          <button id="submitbutton" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container hover:opacity-90 active:scale-[0.99] shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="submit-spinner" class="spinner" aria-hidden="true"></span>
+            <span id="submit-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span id="submit-text" class="font-label text-label-lg">Extract &amp; Record Entry</span>
+          </button>
+        </div>
+
+        <!-- Inline Status Banner -->
+        <div id="submit-toast" role="status" class="hidden rounded-md px-gutter-md py-3 bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-secondary dark:border-dark-secondary shadow-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">task_alt</span>
+          <span id="submit-toast-text" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></span>
+        </div>
+      </form>
+
+      <!-- ================================================================= -->
+      <!-- EXTRACTED POLICY RECORD & GOOGLE SHEETS PUNCH SECTION             -->
+      <!-- ================================================================= -->
+      <section id="result-wrap" class="hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-white flex items-center justify-center shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Extracted Policy Record</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Review extracted fields and edit any cell before punching to Google Sheets.</p>
+            </div>
+          </div>
+
+          <span class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">edit</span>
+            Click any cell to edit
+          </span>
+        </header>
+
+        <!-- Highlight KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+            <div class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-1">Client Name</div>
+            <div id="hl-client" class="font-title text-body-md font-semibold text-light-on-surface dark:text-dark-on-surface truncate">—</div>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+            <div class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-1">Company</div>
+            <div id="hl-company" class="font-title text-body-md font-semibold text-light-on-surface dark:text-dark-on-surface truncate">—</div>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+            <div class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-1">Registration</div>
+            <div id="hl-reg" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate">—</div>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+            <div class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-1">Total Premium</div>
+            <div id="hl-premium" class="font-mono text-mono-md font-semibold tabular-nums text-light-secondary dark:text-dark-secondary truncate">—</div>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3.5">
+            <div class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider mb-1">Payable Comm.</div>
+            <div id="hl-commission" class="font-mono text-mono-md font-semibold tabular-nums text-light-primary dark:text-dark-primary truncate">—</div>
+          </div>
+        </div>
+
+        <!-- Editable Table Preview -->
+        <div class="table-scroll overflow-x-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+          <table id="result-table"></table>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-gutter-sm">
+          <button id="btn-copy-record" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shadow-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span class="font-label text-label-lg">Copy Record</span>
+          </button>
+
+          <button id="punchbutton" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container hover:opacity-90 active:scale-[0.99] shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="punch-spinner" class="spinner" aria-hidden="true"></span>
+            <span id="sheets-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_upload</span>
+            <span id="punch-text" class="font-label text-label-lg">Punch to Google Sheets</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. THEME TOGGLE (Stitch Dark/Light Mode persisted in localStorage)
+    // =========================================================================
+    document.querySelectorAll('.theme-toggle-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('punch_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    });
+
+    // =========================================================================
+    // 2. TOAST NOTIFICATION ENGINE
+    // =========================================================================
+    function showToast(title, message, type) {
+      type = type || 'info';
+      var container = document.getElementById('toast-container');
+      var toast = document.createElement('div');
+
+      var borderAccent = {
+        success: 'border-l-4 border-l-emerald-500',
+        error: 'border-l-4 border-l-red-500',
+        warning: 'border-l-4 border-l-amber-500',
+        info: 'border-l-4 border-l-light-primary dark:border-l-dark-primary'
+      }[type] || '';
+
+      var iconName = {
+        success: 'check_circle',
+        error: 'error',
+        warning: 'warning',
+        info: 'info'
+      }[type] || 'info';
+
+      var iconColor = {
+        success: 'text-emerald-600 dark:text-emerald-400',
+        error: 'text-red-600 dark:text-red-400',
+        warning: 'text-amber-600 dark:text-amber-400',
+        info: 'text-light-primary dark:text-dark-primary'
+      }[type] || 'text-light-primary dark:text-dark-primary';
+
+      toast.className = 'toast-item pointer-events-auto rounded-md bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl px-4 py-3 flex items-start gap-3 ' + borderAccent;
+      toast.innerHTML =
+        '<span class="material-symbols-outlined text-title-md shrink-0 mt-0.5 ' + iconColor + '" aria-hidden="true">' + iconName + '</span>' +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"></div>' +
+          '<div class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant break-words"></div>' +
+        '</div>' +
+        '<button type="button" aria-label="Dismiss notification" class="toast-close inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest cursor-pointer shrink-0">' +
+          '<span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>' +
+        '</button>';
+
+      toast.querySelector('.font-label').textContent = title;
+      toast.querySelector('.font-body').textContent = message;
+
+      container.appendChild(toast);
+      requestAnimationFrame(function () {
+        toast.classList.add('show');
+      });
+
+      toast.querySelector('.toast-close').addEventListener('click', function () {
+        dismissToast(toast);
+      });
+
+      setTimeout(function () {
+        dismissToast(toast);
+      }, 4500);
+    }
+
+    function dismissToast(toast) {
+      toast.classList.remove('show');
+      setTimeout(function () {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 220);
+    }
+
+    // =========================================================================
+    // 3. AUTHENTICATION & KEEP ME SIGNED IN
+    // =========================================================================
+    var loginView = document.getElementById('login-view');
+    var workspaceView = document.getElementById('workspace-view');
+    var loginForm = document.getElementById('login-form');
+    var loginEmailInput = document.getElementById('login-email');
+    var loginPasswordInput = document.getElementById('login-password');
+    var rememberCheckbox = document.getElementById('remember-login');
+    var loginFeedback = document.getElementById('login-feedback');
+    var loginFeedbackIcon = document.getElementById('login-feedback-icon');
+    var loginFeedbackText = document.getElementById('login-feedback-text');
+    var loginSubmitBtn = document.getElementById('login-submit');
+    var loginSpinner = document.getElementById('login-spinner');
+    var loginSubmitText = document.getElementById('login-submit-text');
+    var loginArrow = document.getElementById('login-arrow');
+    var signedInEmailEl = document.getElementById('signed-in-email');
+
+    // Restore user's Keep-me-signed-in checkbox preference
+    try {
+      var savedRememberPref = localStorage.getItem('punch_remember_pref');
+      if (savedRememberPref !== null) {
+        rememberCheckbox.checked = savedRememberPref === 'true';
+      }
+    } catch (e) {}
+
+    rememberCheckbox.addEventListener('change', function () {
+      try {
+        localStorage.setItem('punch_remember_pref', String(rememberCheckbox.checked));
+      } catch (e) {}
+    });
+
+    // Show/hide password toggle
+    var togglePwdBtn = document.getElementById('toggle-password');
+    var togglePwdIcon = document.getElementById('toggle-password-icon');
+    togglePwdBtn.addEventListener('click', function () {
+      var isHidden = loginPasswordInput.type === 'password';
+      loginPasswordInput.type = isHidden ? 'text' : 'password';
+      togglePwdIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      togglePwdBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+
+    function showLoginMessage(msg, isError) {
+      loginFeedbackText.textContent = msg;
+      if (isError) {
+        loginFeedback.className = 'rounded-md px-gutter-md py-3 bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error flex items-center gap-gutter-sm';
+        loginFeedbackIcon.textContent = 'error';
+        loginFeedbackIcon.className = 'material-symbols-outlined text-title-md text-light-error dark:text-dark-error shrink-0';
+        loginFeedbackText.className = 'font-body text-body-md text-light-on-error-container dark:text-dark-on-error-container';
+      } else {
+        loginFeedback.className = 'rounded-md px-gutter-md py-3 bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-primary dark:border-dark-primary flex items-center gap-gutter-sm';
+        loginFeedbackIcon.textContent = 'check_circle';
+        loginFeedbackIcon.className = 'material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0';
+        loginFeedbackText.className = 'font-body text-body-md text-light-on-surface dark:text-dark-on-surface';
+      }
+    }
+
+    function hideLoginMessage() {
+      loginFeedback.classList.add('hidden');
+      loginFeedbackText.textContent = '';
+    }
+
+    function getStoredAuthToken() {
+      try {
+        return sessionStorage.getItem('punch_auth_token') || localStorage.getItem('punch_auth_token') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setStoredAuthToken(token, remember) {
+      clearStoredAuthToken();
+      if (!token) return;
+      try {
+        if (remember) {
+          localStorage.setItem('punch_auth_token', token);
+        } else {
+          sessionStorage.setItem('punch_auth_token', token);
+        }
+      } catch (e) {}
+    }
+
+    function clearStoredAuthToken() {
+      try { sessionStorage.removeItem('punch_auth_token'); } catch (e) {}
+      try { localStorage.removeItem('punch_auth_token'); } catch (e) {}
+    }
+
+    function getAuthHeaders(extra) {
+      var headers = Object.assign({}, extra || {});
+      var token = getStoredAuthToken();
+      if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+      }
+      return headers;
+    }
+
+    function setSignedIn(isSignedIn, email) {
+      document.body.classList.remove('auth-pending');
+      loginView.hidden = isSignedIn;
+      workspaceView.hidden = !isSignedIn;
+      signedInEmailEl.textContent = isSignedIn ? (email || '') : '';
+      if (isSignedIn) {
+        hideLoginMessage();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    // Check existing session cookie or token on page load
+    fetch('/auth/status', { credentials: 'same-origin', cache: 'no-store', headers: getAuthHeaders() })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data.authenticated) {
+          clearStoredAuthToken();
+        }
+        setSignedIn(Boolean(data.authenticated), data.email || '');
+      })
+      .catch(function () {
+        setSignedIn(false, '');
+      });
+
+    loginForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      hideLoginMessage();
+
+      var email = loginEmailInput.value.trim();
+      var password = loginPasswordInput.value;
+      if (!email || !password) {
+        showLoginMessage('Please enter both company email and password.', true);
+        return;
+      }
+
+      loginSubmitBtn.disabled = true;
+      loginSpinner.classList.add('active');
+      loginArrow.classList.add('hidden');
+      loginSubmitText.textContent = 'Signing in...';
+
+      try {
+        var response = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            email: email,
+            password: password,
+            remember: rememberCheckbox.checked
+          })
+        });
+        var data = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          throw new Error(data.message || 'Email or password is incorrect.');
+        }
+        setStoredAuthToken(data.token || '', Boolean(data.remember));
+        loginPasswordInput.value = '';
+        setSignedIn(true, data.email);
+        showToast('Signed In', 'Welcome back to Punching Automation.', 'success');
+      } catch (err) {
+        showLoginMessage(err.message || 'Could not sign in.', true);
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSpinner.classList.remove('active');
+        loginArrow.classList.remove('hidden');
+        loginSubmitText.textContent = 'Sign In to Workspace';
+      }
+    });
+
+    document.getElementById('logout-button').addEventListener('click', async function () {
+      try {
+        await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin', headers: getAuthHeaders() });
+      } catch (e) {}
+      clearStoredAuthToken();
+      setSignedIn(false, '');
+      loginPasswordInput.value = '';
+      hideLoginMessage();
+      showToast('Signed Out', 'Your session has been closed.', 'info');
+    });
+
+    // =========================================================================
+    // 4. PDF FILE UPLOAD & DRAG/DROP
+    // =========================================================================
+    var dropZone = document.getElementById('dropzone');
+    var fileInput = document.getElementById('fileinput');
+    var filePill = document.getElementById('file-pill');
+    var previewFilename = document.getElementById('preview-filename');
+    var previewFilesize = document.getElementById('preview-filesize');
+    var btnClearFile = document.getElementById('btn-clear-file');
+    var fileBadge = document.getElementById('file-status-badge');
+
+    ['dragenter', 'dragover'].forEach(function (eventName) {
+      dropZone.addEventListener(eventName, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.add('dropzone-active');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(function (eventName) {
+      dropZone.addEventListener(eventName, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.remove('dropzone-active');
+      });
+    });
+
+    dropZone.addEventListener('drop', function (e) {
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) {
+        if (!files[0].name.toLowerCase().endsWith('.pdf')) {
+          showToast('Invalid File', 'Please upload a valid PDF document.', 'warning');
+          return;
+        }
+        fileInput.files = files;
+        updateFileDisplay(files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', function () {
+      if (this.files && this.files[0]) {
+        if (!this.files[0].name.toLowerCase().endsWith('.pdf')) {
+          showToast('Invalid File', 'Please upload a valid PDF document.', 'warning');
+          this.value = '';
+          return;
+        }
+        updateFileDisplay(this.files[0]);
+      }
+    });
+
+    function updateFileDisplay(file) {
+      previewFilename.textContent = file.name;
+      var sizeInKb = (file.size / 1024).toFixed(1);
+      var sizeInMb = (file.size / (1024 * 1024)).toFixed(2);
+      previewFilesize.textContent = file.size > 1024 * 1024 ? sizeInMb + ' MB' : sizeInKb + ' KB';
+      filePill.classList.remove('hidden');
+      fileBadge.textContent = 'PDF LOADED';
+      fileBadge.className = 'font-mono text-label-md text-light-primary dark:text-dark-primary';
+    }
+
+    function clearSelectedFile() {
+      fileInput.value = '';
+      filePill.classList.add('hidden');
+      previewFilename.textContent = '';
+      previewFilesize.textContent = '';
+      fileBadge.textContent = 'PDF · MAX 25 MB';
+      fileBadge.className = 'font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+    }
+
+    btnClearFile.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      clearSelectedFile();
+    });
+
+    // =========================================================================
+    // 5. ASSOCIATE SEARCHABLE DROPDOWN (All 298 Associates)
+    // =========================================================================
+    var associates = [
+      '900100001001 SHEKHAR BITHER',
+      '900100001002 MUKESH-INDIABULLS',
+      '900100001003 RAMESH CHAKERVERTY',
+      '900100001004 RAJ KUMAR-KPAR OFFICE HEALTH',
+      '900100001005 PRABAL SOOD',
+      '900100001006 SATWINDER-INSURANCE DEKHO',
+      '900100001007 NARESH KUMAR',
+      '900100001008 DEEPAK CHANDRA',
+      '900100001009 AVINASH KHARE',
+      '900100001010 Arvind kumar sagar',
+      '900100001011 SHILPA THAKRAL(KAUSHAL REF.)',
+      '800100001012 ANURAG DWEDI',
+      '800100001013 BIRENDERA PRASAD',
+      '800100001014 ROHUL AMIN SHEIKH',
+      '900100001015 D K SRIVASTAVA',
+      '900100001016 Brij Bhushan Shukla ',
+      '900100001017 MAHESH KUMAR AMBSTH',
+      '900100001018 ARUN',
+      '900100001019 MAHENDRA PRASAD',
+      '900100001020 G C GOYAL',
+      '900100001021 RAM KRISHAN TAHEEM ',
+      '900100001022 DILWAR HUSSAIN',
+      '900100001023 BHAGAT RAM RAJWADE',
+      '900100001024 AHMAD SAHID',
+      '900100001025 Rajendra Singh',
+      '900100001026 RAJ KUMAR SAJNANI',
+      '900100001027 DEVENDER SINGH',
+      '900100001028 MRITUNJAY JHA',
+      '900100001029 KOMAL GOYAL(PARVEEN GARG)',
+      '900100001030 REKHA GUPTA(NEERAJ GUPTA)',
+      '900100001031 CHANCHALA DARSHAN(RAJ KUMAR)',
+      '900100001032 PRADIP KUMAR GUPTA',
+      '900100001033 Viyom Chandra',
+      '700101301034 RAJENDRA KUMAR',
+      '900100001035 MANISH KUMAR ',
+      '900100001036 prem kumar yadav',
+      '900100001037 GUNJA DEWANGAN',
+      '900100001038 SUMEN BAISHYA',
+      '900100001039 SUMANTA KUMAR MOHANTY',
+      '900100001040 SATISH KUMAR JAIN',
+      '800100001041 Mamta Gupta (AMIT GUPTA)',
+      '700104101042 POONAM (VIKAS)',
+      '900100001043 KUNAL CHAURASIA',
+      '900100001044 RAJAN KUMAR (ABHIMANYU)',
+      '900100001045 Vicky Singh Rawat ',
+      '900100001046 AJIT SINGH',
+      '900100001047 ASIF KASMI',
+      '900100001048 Abhishek jain',
+      '900100001049 ANAND KUMAR GUPTA',
+      '900100001050 Shekhar kumar',
+      '900100001051 MANISH KUMAR',
+      '700101401052 ZIYARUL ISLAM',
+      '900100001053 SIMANTA TALUKDAR',
+      '700104101054 Kuldeep Singh',
+      '900100001055 Pramod Kumar Tiwari',
+      '900100001056 Tarun Kumar sharma',
+      '900100001057 Naveen Mittal',
+      '900100001058 YOGENDER SINGH',
+      '900100001059 SHUBHAM PATHAK',
+      '900100001060 PRABHA KANOZIA/VIJAY KUMAR KANOZIA',
+      '900100001061 RAVI BANCHORE/VIJAY PRAKASH SAHIS',
+      '900100001062 savitri meena',
+      '900100001063 CHANDRA BHAN MAURYA',
+      '900100001064 Naveen Kumar Singh',
+      '900100001065 Vinod Sharma',
+      '900100001066 SHIVAM GUPTA',
+      '900100001067 Harbhajan Singh ',
+      '800100001068 NEERAJ KHARBANDA',
+      '900100001069 umesh panigrahi',
+      '900100001070 ARPNA KUMARI/VINOD KUMAR',
+      '900100001071 SHIV SHANKAR',
+      '900100001072 ANKUR KUMAR',
+      '900100001073 PRAVEEN ARORA ',
+      '900100001074 PRABHU DAYAL',
+      '900100001075 PARAS NATH YADAV',
+      '900100001076 vijay rawat',
+      '900100001077 BALISTAR SINGH',
+      '900100001078 MIR SHUKUL ALI',
+      '900100001079 ABHAY KUMAR',
+      '900100001080 GOPAL PRASAD ',
+      '900100001081 Ajoy Kumar',
+      '900100001082 ASHISH KUMAR SHRIVASTAVA(AVINASH REF.)',
+      '900100001083 RINKY SINGH(KISHORE)',
+      '900100001084 RAVI DAHIYA',
+      '900100001085 RAJENDER KUMAR PADMAWAT',
+      '900100001086 vipul dwiedi',
+      '900100001087 ANIL CHOUDHARY',
+      '900100001088 Ajay kumar',
+      '900100001089 RAHUL YADAV',
+      '900100001090 APOORV ATRYEA',
+      '900100001091 AMRESH TRIPATHI',
+      '900100001092 BHANU PRATAP SINGH',
+      '900100001093 RAJAN SHARMA',
+      '900100001094 SIDDHANT SANGELIA',
+      '900100001095 RANJEET KUMAR',
+      '900100001096 VIJAY KUMAR',
+      '900100001097 JYOTI ',
+      '900100001098 DEEPAK GARG',
+      '900100001099 Gaurav goyal',
+      '800100001100 ANIRUDDH KUMAR SHARMA/GOPAL KUMAR',
+      '900100001101 Ahmad ali',
+      '900100001102 PRAVAL PRATAP SINGH ',
+      '900100001103 SAMEER QURESHI',
+      '800100001104 Shruti',
+      '700110401105 HARSH',
+      '900100001106 MD . ZAFER IMAN',
+      '900100001107 Pardeep mourya',
+      '900100001108 Megha mishra',
+      '900100001109 VINOD KUMAR NARULA',
+      '900100001110 SACHIN ARORA',
+      '900100001111 manish kumar jha',
+      '900100001112 RAJDEV SINGH/ ANIL KUMAR',
+      '900100001113 ANKIT TIWARI',
+      '900100001114 MANVIR SINGH',
+      '900100001115 MUKESH KUMAR NAMA',
+      '900100001116 MOHIT ARORA',
+      '900100001117 Anil kumar garg',
+      '700104101118 Mamta Sharma/DARPAN JI',
+      '900100001119 JITENDER',
+      '900100001120 BIPIN KUMAR FB',
+      '900100001121 DEEPAK SINGH PANWAR',
+      '900100001122 RAJ NAGAR/JOHNSON',
+      '900100001123 Mantu Yadav ',
+      '700101301124 DINANATH ROY',
+      '900100001125 SATISH CHANDRA',
+      '900100001126 MAHESH PAL',
+      '900100001127 DEEPENDER SINGH TALWAR',
+      '900100001128 NARINDER GUPTA',
+      '900100001129 ASHISH KHANNA',
+      '900100001130 ARBIND KUMAR AMBASTHA',
+      '900100001131 shiv kumar singh',
+      '900100001132 ATUL DUBEY',
+      '900100001133 YOGESH KUMAR',
+      '900100001134 SONU BHATT',
+      '900100001135 RAVINDER SHARMA ',
+      '900100001136 chiranjib chatterjee',
+      '900100001137 ANURAG TIWARI',
+      '900100001138 BARUN KUMAR SINGH',
+      '900100001139 NAVEEN GUPTA',
+      '900100001140 POONAM/AMIT KUMAR SHARMA',
+      '900100001141 ASHOK KUMAR',
+      '900100001142 ASHUTOSH KUMAR',
+      '900100001143 ASHOK SAINI',
+      '900100001144 ABHISHEK SHARMA',
+      '900100001145 ADISH BOTHRA',
+      '900100001146 EKTA',
+      '900100001147 DIMPLE KUMAR SHARMA',
+      '900100001148 AJAYPAL SINGH NEGI',
+      '900100001149 Suresh Kumar Sethi ',
+      '900100001150 DEVINDER SINGH SALUJA',
+      '900100001151 BALRAJ SHARMA',
+      '900100001152 GURPREET SINGH',
+      '900100001153 DEEPAK SHARMA',
+      '900100001154 DEEPAK KUMARTRIVEDI',
+      '900100001155 DINESH GIRI',
+      '900100001156 HARNEK SINGH',
+      '900100001157 FIROZ AHMED',
+      '900100001158 MANASMITA /ABHAYA PALAI',
+      '900100001159 M VENKAT RAVANA RAO',
+      '900100001160 VEENA RANI/ DHARMENDRA KUMA',
+      '900100001161 SUSHIL /ANJU KUMAR',
+      '900100001162 HARI OM SHANKER',
+      '900100001163 RAMESH  CHAND DHAMEJANI',
+      '900100001164 KAMALUDDIN',
+      '900100001165 sumanjit Das',
+      '900100001166 HUKAM CHAND',
+      '900100001167 AKSHANSH KUMAR',
+      '900100001168 KRISHAN LAL DUSEJA',
+      '900100001169 KARAN/DIMPLE TANDON',
+      '900100001170 INDER PAL',
+      '900100001171 MAHENDER SINGH',
+      '900100001172 LAXMI KANT PAREEK',
+      '900100001173 BHAGAWATI /DINESH CHANDRA SHARMA',
+      '900100001174 JITENDRA PAL',
+      '900100001175 JOGINDER SINGH',
+      '900100001176 KRISHAN KUMAR',
+      '900100001177 MOHIT BHARDWAJ',
+      '900100001178 KOMAL GARG',
+      '900100001179 AMIT KUMAR DHALL',
+      '900100001180 KHUSHI/VIJIT BUMB',
+      '700101201181 Saurabh-Ref Anurag Dwedi ',
+      '900100001182 Ashalata jain',
+      '900100001183 NITIN  SHARMA ',
+      '900100001184 HARSHIT BANSAL',
+      '900100001185 SUKESH  DALAL',
+      '900100001186 NITISH MALHOTRA',
+      '900100001187 JAI  KUMAR SHARMA',
+      '900100001188 NAVEEN KUMAR',
+      '900100001189 MOHAMMED ISHRAT',
+      '900100001190 PRIYA DEVI',
+      '900100001191 MOHAN LAL GOEL',
+      '900100001192 MUSHARRAF HUSAIN',
+      '900100001193 RAJENDER KUMAR PADMAWAT',
+      '900100001194 SUDHAKAR VISHWAS',
+      '900100001195 SHREY VERMA',
+      '900100001196 PAWAN KUMAR',
+      '900100001197 PRAHLAD SINGH',
+      '900100001198 VIKRAM NAYAK',
+      '900100001199 PARVEEN KUMAR THAKUR',
+      '900100001200 RAHUL AGARWAL ',
+      '900100001201 JITENDER SHARMA',
+      '900100001202 ROSHAN PATIDAR',
+      '900100001203 PANKAJ SHARMA ',
+      '900100001204 SHEELA DEVI',
+      '900100001205 VISHAL TATA',
+      '900100001206 RITU MALPANI',
+      '800100001207 RAMAVTAR GUPTA',
+      '900100001208 SANDEEP KUMAR GARG',
+      '900100001209 SATNAM',
+      '900100001210 SHIV KUMAR',
+      '900100001211 ROHIL RANA',
+      '900100001212 SANJAY KUMAR',
+      '700101301213 PRASHANT KUMAR SINHA',
+      '900100001214 SUKHANANDAN',
+      '900100001215 RIYA MANDAL',
+      '900100001216 TAPEESH KUMAR SINGH',
+      '700118101217 DEEPAK SAWHNEY',
+      '900100001218 MAHESH CHANDRA AGARWAL',
+      '900100001219 TEGVEER SINGH',
+      '900100001220 ATUL KUMAR',
+      '900100001221 SUMIT VERMA',
+      '900100001222 SAPNA W/O YATENDRA KUMAR',
+      '900100001223 RANJEET SINGH',
+      '900100001224 VAIBHAV JAIN',
+      '900100001225 SAT PAUL KUNDRA',
+      '900100001226 SHIMLA DEVI',
+      '900100001227 TARSEM LAL',
+      '900100001228 SHRAVAN KUMAR',
+      '900100001229 VINOD KUMAR',
+      '900100001230 AKASH KUMAR',
+      '900100001231 BASANT KUMAR RAY',
+      '900100001232 SHUBHAM PAL',
+      '900100001233 DEEPAK KISHORE BHATRA',
+      '900100001234 SUMAN SINGH',
+      '900100001235 BHANU PRATAP',
+      '900100001236 PARAS JAIN',
+      '900100001237 Chetanya Nangia',
+      '900100001238 MR. PREM DAS',
+      '900100001239 MR. SHALIGRAM YADAV',
+      '700104101240 Virendra Kumar',
+      '900100001241 MR. SANJAY KUMAR',
+      '900100001242 MR. BALDEV SARAN GUMBER',
+      '900100001243 MR. SUNIL DUTT',
+      '900100001244 MR. KULDEEP SINGH THAKUR',
+      '900100001245 MR. CHARAN SINGH',
+      '900100001246 MR. VONOD SINGH BISHT',
+      '700105401247 HARKIRAT SINGH',
+      '900100001248 MR. NARESH GUPTA',
+      '900100001249 MR. VIRENDER KUMAR',
+      '900100001250 MR. G B NAILWAL',
+      '900100001251 MR. SUNIL AGNIHOTRI',
+      '900100001252  MR. PRAJAPATI SATISHBHAI KANTILAL',
+      '900100001253 MRS. PREETY CHAUDHARY',
+      '900100001254 MR. VIPULKUMAR BALDEVBHAI VISWAS',
+      '900100001255 MR. KAMLESHKUMAR R JAJOO',
+      '900100001256 MR. SANJAY KUMAR GARG',
+      '700106801257 MR. VINIT KUMAR',
+      '900100001258 MR. NEERAJ VERMA',
+      '900100001259 MR. UMESH TANEJA',
+      '900100001260 MR. MAYUR CHANDRAKANT DAVE',
+      '900100001261 UDAY VEER SHARMA',
+      '900100001262 MR. SAMEER SINGH',
+      '900100001263 RONAK GUPTA',
+      '700120701264 MR. HARISH KUMAR',
+      '900100001265 MR. NARESH KUMAR',
+      '700120701266 MR.  NARESH KUMAR GUPTA',
+      '900100001267 MR. VIJAY RAMDAS BHAMARE',
+      '900100001268 MR. PRATIK BERA',
+      '700120701269 MRS. BABY CHAUHAN',
+      '700120701270 MR. RAHUL SHARMA',
+      '700120701271 MR. LOKESH KUMAR',
+      '900100001272 SHALINI PATHAK',
+      '900100001273 ANURAG AWASTHI',
+      '900100001274 SUDHANSHU GUPTA',
+      '700120701275 RAFIK',
+      '900100001276 NARENDER',
+      '900100001277 Neeraj Sehgal',
+      '900100001278 SHAMINDER SINGH',
+      '900100001279 VIVEK',
+      '900100001280 Abhishek Tiwari',
+      '900100001281 Sumit Rathi',
+      '900100001282 MOHIT',
+      '900100001283 SATYAM',
+      '900100001284 MANISH',
+      '900100001285 sanjay',
+      '900100001286 mukesk',
+      '900100001287 Satish kumar',
+      '900100001288 A S Motrs',
+      '900100001289 YOGESH GUPTA',
+      '900100001290 PRAVEEN KHANNA',
+      '900100001291 Sahil',
+      '900100001292 VINOD KUMAR',
+      '900100001293 Rakesh Babu',
+      '900100001294 Gagan',
+      '900100001295 sunil yadav',
+      '900100001296 sanjay kumar',
+      '900100001297 vinod kr jain',
+      '900100001298 shobh nath yadav'
+    ];
+
+    var selectedAssociate = '';
+    var assocDropdown = document.getElementById('assoc-dropdown');
+    var assocTrigger = document.getElementById('assoc-trigger');
+    var assocSelectedText = document.getElementById('assoc-selected-text');
+    var assocListboxWrap = document.getElementById('assoc-listbox-wrap');
+    var assocSearch = document.getElementById('assoc-search');
+    var assocListbox = document.getElementById('assoc-listbox');
+    var assocMatchCount = document.getElementById('assoc-match-count');
+    var assocBadge = document.getElementById('assoc-badge');
+    var btnClearSearch = document.getElementById('btn-clear-search');
+    var activeOptionIndex = -1;
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderAssociateList(query) {
+      var q = (query || '').trim().toLowerCase();
+      var filtered = q ? associates.filter(function (item) {
+        return item.toLowerCase().indexOf(q) !== -1;
+      }) : associates;
+
+      assocListbox.innerHTML = '';
+      activeOptionIndex = -1;
+      assocMatchCount.textContent = filtered.length + ' of ' + associates.length + ' associates';
+
+      if (filtered.length === 0) {
+        var emptyLi = document.createElement('li');
+        emptyLi.className = 'px-3 py-4 text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        emptyLi.textContent = 'No associates found matching "' + query + '"';
+        assocListbox.appendChild(emptyLi);
+        return;
+      }
+
+      var limit = Math.min(filtered.length, 80);
+      for (var i = 0; i < limit; i++) {
+        (function (item) {
+          var firstSpace = item.indexOf(' ');
+          var code = firstSpace !== -1 ? item.substring(0, firstSpace) : '';
+          var name = firstSpace !== -1 ? item.substring(firstSpace + 1).trim() : item;
+
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          var isSelected = selectedAssociate === item;
+          li.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          li.dataset.value = item;
+          li.className = 'assoc-option px-3 py-2 rounded-sm flex items-center gap-2.5 cursor-pointer transition-colors duration-state-change ' +
+            (isSelected
+              ? 'bg-light-primary-container dark:bg-dark-primary-container text-white'
+              : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest');
+
+          var codeBadgeClass = isSelected
+            ? 'font-mono text-label-sm px-2 py-0.5 rounded-sm bg-white/20 text-white shrink-0'
+            : 'font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant shrink-0';
+
+          li.innerHTML =
+            (code ? '<span class="' + codeBadgeClass + '">' + escapeHtml(code) + '</span>' : '') +
+            '<span class="font-body text-body-md truncate">' + escapeHtml(name) + '</span>';
+
+          li.addEventListener('click', function () {
+            selectAssociate(item);
+          });
+          assocListbox.appendChild(li);
+        })(filtered[i]);
+      }
+
+      if (filtered.length > limit) {
+        var moreLi = document.createElement('li');
+        moreLi.className = 'px-3 py-2 text-center font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        moreLi.textContent = 'Type to filter ' + (filtered.length - limit) + ' more associates...';
+        assocListbox.appendChild(moreLi);
+      }
+    }
+
+    function openAssociateDropdown() {
+      assocListboxWrap.classList.remove('hidden');
+      assocTrigger.setAttribute('aria-expanded', 'true');
+      renderAssociateList(assocSearch.value);
+      assocSearch.focus();
+    }
+
+    function closeAssociateDropdown() {
+      assocListboxWrap.classList.add('hidden');
+      assocTrigger.setAttribute('aria-expanded', 'false');
+      activeOptionIndex = -1;
+    }
+
+    function selectAssociate(item) {
+      selectedAssociate = item;
+      assocSelectedText.textContent = item;
+      assocSelectedText.classList.remove('text-light-outline', 'dark:text-dark-outline');
+      assocSelectedText.classList.add('text-light-on-surface', 'dark:text-dark-on-surface');
+      btnClearSearch.classList.remove('hidden');
+      assocBadge.textContent = 'SELECTED';
+      assocBadge.className = 'font-mono text-label-md text-light-primary dark:text-dark-primary';
+      closeAssociateDropdown();
+    }
+
+    function clearAssociate() {
+      selectedAssociate = '';
+      assocSearch.value = '';
+      assocSelectedText.textContent = 'Select or search an associate...';
+      assocSelectedText.classList.add('text-light-outline', 'dark:text-dark-outline');
+      assocSelectedText.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface');
+      btnClearSearch.classList.add('hidden');
+      assocBadge.textContent = associates.length + ' ASSOCIATES';
+      assocBadge.className = 'font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+    }
+
+    assocTrigger.addEventListener('click', function () {
+      var expanded = assocTrigger.getAttribute('aria-expanded') === 'true';
+      if (expanded) closeAssociateDropdown();
+      else openAssociateDropdown();
+    });
+
+    btnClearSearch.addEventListener('click', function () {
+      clearAssociate();
+      openAssociateDropdown();
+    });
+
+    assocSearch.addEventListener('input', function () {
+      renderAssociateList(assocSearch.value);
+    });
+
+    assocSearch.addEventListener('keydown', function (e) {
+      var items = assocListbox.querySelectorAll('.assoc-option');
+      if (e.key === 'Escape') {
+        closeAssociateDropdown();
+        assocTrigger.focus();
+        return;
+      }
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeOptionIndex = (activeOptionIndex + 1) % items.length;
+        highlightOption(items);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeOptionIndex = (activeOptionIndex - 1 + items.length) % items.length;
+        highlightOption(items);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (activeOptionIndex >= 0 && items[activeOptionIndex]) {
+          selectAssociate(items[activeOptionIndex].dataset.value);
+        } else if (items.length === 1) {
+          selectAssociate(items[0].dataset.value);
+        }
+      }
+    });
+
+    function highlightOption(items) {
+      items.forEach(function (el, idx) {
+        if (idx === activeOptionIndex) {
+          el.classList.add('ring-2', 'ring-light-primary', 'dark:ring-dark-primary');
+          el.scrollIntoView({ block: 'nearest' });
+        } else {
+          el.classList.remove('ring-2', 'ring-light-primary', 'dark:ring-dark-primary');
+        }
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!assocDropdown.contains(e.target)) {
+        closeAssociateDropdown();
+      }
+    });
+
+    // =========================================================================
+    // 6. COMMISSION INPUTS & NET MARGIN
+    // =========================================================================
+    var crInput = document.getElementById('cr');
+    var cgInput = document.getElementById('cg');
+    var marginBadge = document.getElementById('margin-badge');
+    var marginVal = document.getElementById('margin-val');
+
+    function updateMargin() {
+      var cr = parseFloat(crInput.value);
+      var cg = parseFloat(cgInput.value);
+      if (!isNaN(cr) && !isNaN(cg)) {
+        var diff = (cr - cg).toFixed(2);
+        marginVal.textContent = (diff >= 0 ? '+' : '') + diff + '%';
+        marginVal.className = diff < 0
+          ? 'text-light-error dark:text-dark-error'
+          : 'text-emerald-600 dark:text-emerald-400';
+        marginBadge.classList.remove('hidden');
+      } else {
+        marginBadge.classList.add('hidden');
+      }
+    }
+
+    crInput.addEventListener('input', updateMargin);
+    cgInput.addEventListener('input', updateMargin);
+
+    document.querySelectorAll('.cr-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        crInput.value = btn.getAttribute('data-cr');
+        updateMargin();
+      });
+    });
+
+    document.querySelectorAll('.cg-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        cgInput.value = btn.getAttribute('data-cg');
+        updateMargin();
+      });
+    });
+
+    // =========================================================================
+    // 7. PAYMENT STATUS PILLS
+    // =========================================================================
+    var paymentStatus = '';
+    var statusButtons = document.querySelectorAll('.status-pill');
+    var selectedStatusLabel = document.getElementById('selected-status-label');
+
+    function setStatus(status) {
+      paymentStatus = status;
+      statusButtons.forEach(function (btn) {
+        var isMatch = status && btn.getAttribute('data-status') === status;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        if (isMatch) {
+          btn.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-low', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          btn.classList.add('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-white', 'shadow-md');
+        } else {
+          btn.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-white', 'shadow-md');
+          btn.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-low', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        }
+      });
+      if (status) {
+        selectedStatusLabel.textContent = status;
+        selectedStatusLabel.className = 'font-mono text-label-md text-light-primary dark:text-dark-primary';
+      } else {
+        selectedStatusLabel.textContent = 'SELECT ONE';
+        selectedStatusLabel.className = 'font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+      }
+    }
+
+    statusButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setStatus(btn.getAttribute('data-status'));
+      });
+    });
+
+    // =========================================================================
+    // 8. CLEAR FORM & SUBMIT EXTRACTION
+    // =========================================================================
+    var punchForm = document.getElementById('punch-form');
+    var submitBtn = document.getElementById('submitbutton');
+    var submitText = document.getElementById('submit-text');
+    var submitSpinner = document.getElementById('submit-spinner');
+    var submitIcon = document.getElementById('submit-icon');
+    var inlineBanner = document.getElementById('submit-toast');
+    var inlineBannerText = document.getElementById('submit-toast-text');
+    var resultWrap = document.getElementById('result-wrap');
+
+    document.getElementById('reset-btn').addEventListener('click', function () {
+      clearSelectedFile();
+      clearAssociate();
+      crInput.value = '';
+      cgInput.value = '';
+      updateMargin();
+      setStatus('');
+      inlineBanner.classList.add('hidden');
+      resultWrap.classList.add('hidden');
+    });
+
+    punchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var file = fileInput.files[0];
+      var associate = selectedAssociate.trim();
+      var cr = crInput.value.trim();
+      var cg = cgInput.value.trim();
+
+      if (!file) {
+        showToast('Missing Document', 'Please upload an insurance policy PDF first.', 'warning');
+        dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (!associate) {
+        showToast('Missing Associate', 'Please select an associate from the list.', 'warning');
+        openAssociateDropdown();
+        return;
+      }
+      if (!cr) {
+        showToast('Missing Commission', 'Please enter Commission Received (%).', 'warning');
+        crInput.focus();
+        return;
+      }
+      if (!cg) {
+        showToast('Missing Commission', 'Please enter Commission Given (%).', 'warning');
+        cgInput.focus();
+        return;
+      }
+      if (!paymentStatus) {
+        showToast('Missing Status', 'Please select a Payment Status option.', 'warning');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitSpinner.classList.add('active');
+      submitIcon.classList.add('hidden');
+      submitText.textContent = 'Analyzing PDF with AI...';
+      inlineBanner.classList.add('hidden');
+
+      var formdata = new FormData();
+      formdata.append('pdf', file);
+      formdata.append('associate', associate);
+      formdata.append('cr', cr);
+      formdata.append('cg', cg);
+      formdata.append('payment_status', paymentStatus);
+
+      fetch('/submit', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: getAuthHeaders(),
+        body: formdata
+      })
+      .then(async function (res) {
+        var data = await res.json().catch(function () { return {}; });
+        if (res.status === 401) {
+          clearStoredAuthToken();
+          setSignedIn(false, '');
+          showLoginMessage('Your session expired. Please sign in again.', true);
+          throw new Error(data.message || 'Please sign in to continue.');
+        }
+        if (!res.ok) {
+          throw new Error(data.message || 'Server returned HTTP ' + res.status);
+        }
+        return data;
+      })
+      .then(function (data) {
+        if (data.status !== 'ok') {
+          showToast('Extraction Failed', data.message || 'Unable to extract policy details.', 'error');
+          return;
+        }
+
+        buildResultTable(data.columns, data.rows);
+        updateHighlights(data.columns, data.rows[0]);
+
+        inlineBannerText.textContent = 'Extracted policy record for ' + associate + ' (' + paymentStatus + '). Review below before punching.';
+        inlineBanner.classList.remove('hidden');
+
+        resultWrap.classList.remove('hidden');
+        resultWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Extraction Successful', 'Policy details extracted. Review and edit values before punching.', 'success');
+      })
+      .catch(function (err) {
+        showToast('Extraction Error', err.message || 'Failed to communicate with extraction service.', 'error');
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitSpinner.classList.remove('active');
+        submitIcon.classList.remove('hidden');
+        submitText.textContent = 'Extract & Record Entry';
+      });
+    });
+
+    // =========================================================================
+    // 9. RESULTS TABLE, KPI CARDS, COPY & GOOGLE SHEETS PUNCH
+    // =========================================================================
+    function buildResultTable(columns, rows) {
+      var table = document.getElementById('result-table');
+      table.innerHTML = '';
+
+      var thead = table.createTHead();
+      var headerRow = thead.insertRow();
+      columns.forEach(function (col) {
+        var th = document.createElement('th');
+        th.textContent = col;
+        headerRow.appendChild(th);
+      });
+
+      var tbody = table.createTBody();
+      rows.forEach(function (rowData) {
+        var tr = tbody.insertRow();
+        rowData.forEach(function (cellVal) {
+          var td = tr.insertCell();
+          td.textContent = (cellVal === null || cellVal === undefined) ? '' : cellVal;
+          td.contentEditable = true;
+          td.spellcheck = false;
+          td.addEventListener('blur', updateHighlightsFromTable);
+        });
+      });
+    }
+
+    function updateHighlights(columns, row) {
+      if (!columns || !row) return;
+      var map = {};
+      columns.forEach(function (col, i) {
+        map[col.toLowerCase().trim()] = row[i];
+      });
+
+      document.getElementById('hl-client').textContent = map['client name'] || '—';
+      document.getElementById('hl-company').textContent = map['company'] || '—';
+
+      var reg = map['registration no.'] || '';
+      var veh = map['vehicle info'] || '';
+      document.getElementById('hl-reg').textContent = reg ? (reg + (veh ? ' (' + veh + ')' : '')) : (veh || '—');
+
+      var premium = map['total amount'] || map['total premium'] || '—';
+      document.getElementById('hl-premium').textContent = (premium && premium !== '—') ? ('₹ ' + premium) : '—';
+
+      var comm = map['commission amount payable'] || '—';
+      document.getElementById('hl-commission').textContent = (comm && comm !== '—') ? ('₹ ' + comm) : '—';
+    }
+
+    function updateHighlightsFromTable() {
+      var table = document.getElementById('result-table');
+      var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+      var firstRowCells = Array.prototype.map.call(table.querySelectorAll('tbody tr:first-child td'), function (td) { return td.textContent.trim(); });
+      updateHighlights(headers, firstRowCells);
+    }
+
+    function readFirstRecordFromTable() {
+      var table = document.getElementById('result-table');
+      var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+      var rows = Array.prototype.map.call(table.querySelectorAll('tbody tr'), function (tr) {
+        return Array.prototype.map.call(tr.querySelectorAll('td'), function (td) { return td.textContent.trim(); });
+      });
+      if (!headers.length || !rows.length) return null;
+      var record = {};
+      headers.forEach(function (col, i) {
+        record[col] = rows[0][i];
+      });
+      return record;
+    }
+
+    var punchBtn = document.getElementById('punchbutton');
+    var punchText = document.getElementById('punch-text');
+    var punchSpinner = document.getElementById('punch-spinner');
+    var sheetsIcon = document.getElementById('sheets-icon');
+
+    punchBtn.addEventListener('click', function () {
+      var record = readFirstRecordFromTable();
+      if (!record) {
+        showToast('No Data', 'There is no extracted record to punch.', 'warning');
+        return;
+      }
+
+      punchBtn.disabled = true;
+      punchSpinner.classList.add('active');
+      sheetsIcon.classList.add('hidden');
+      punchText.textContent = 'Punching to Google Sheets...';
+
+      fetch('/punch', {
+        method: 'POST',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+        credentials: 'same-origin',
+        body: JSON.stringify({ record: record })
+      })
+      .then(async function (res) {
+        var data = await res.json().catch(function () { return {}; });
+        if (res.status === 401) {
+          clearStoredAuthToken();
+          setSignedIn(false, '');
+          showLoginMessage('Your session expired. Please sign in again.', true);
+          throw new Error(data.message || 'Please sign in to continue.');
+        }
+        if (!res.ok || data.status === 'error') {
+          throw new Error(data.message || ('Server error ' + res.status));
+        }
+        return data;
+      })
+      .then(function () {
+        showToast('Punched', 'Record Google Sheets mein punch ho gaya!', 'success');
+      })
+      .catch(function (err) {
+        showToast('Punch Error', err.message || 'Could not communicate with server.', 'error');
+      })
+      .finally(function () {
+        punchBtn.disabled = false;
+        punchSpinner.classList.remove('active');
+        sheetsIcon.classList.remove('hidden');
+        punchText.textContent = 'Punch to Google Sheets';
+      });
+    });
+
+    document.getElementById('btn-copy-record').addEventListener('click', function () {
+      var record = readFirstRecordFromTable();
+      if (!record) {
+        showToast('Empty', 'No record to copy.', 'warning');
+        return;
+      }
+      navigator.clipboard.writeText(JSON.stringify(record, null, 2))
+        .then(function () {
+          showToast('Copied', 'Record copied to clipboard as JSON.', 'info');
+        })
+        .catch(function () {
+          showToast('Clipboard Error', 'Could not copy to clipboard.', 'error');
+        });
+    });
+  </script>
+</body>
+</html>

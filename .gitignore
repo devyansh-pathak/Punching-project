@@ -1,0 +1,10 @@
+credentials.json
+uploads/
+data/
+__pycache__/
+*.pyc
+model_cache/
+.env
+.flask_secret
+test.py
+stitch_reference/

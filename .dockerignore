@@ -1,0 +1,10 @@
+.env
+.flask_secret
+.git
+__pycache__
+*.pyc
+credentials.json
+test.py
+uploads
+model_cache
+stitch_reference

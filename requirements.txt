@@ -1,0 +1,14 @@
+flask
+flask-cors
+pandas
+pdfplumber
+openpyxl
+langchain
+langchain-core
+langchain-community
+langchain-groq
+gunicorn==21.2.0
+gspread
+google-auth
+pypdf
+python-dotenv
